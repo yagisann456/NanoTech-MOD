@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * ナノスアイテムを持つとアーマーが自動装備されるシステム
  */
-@EventBusSubscriber(modid = NanotechMod.MODID, bus = EventBusSubscriber.Bus.NEOFORGE)
+@EventBusSubscriber(modid = NanotechMod.MODID)
 public class NanosAutoEquipEvent {
 
     @SubscribeEvent
