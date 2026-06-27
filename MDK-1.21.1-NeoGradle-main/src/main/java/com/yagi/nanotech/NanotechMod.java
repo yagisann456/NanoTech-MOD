@@ -18,15 +18,29 @@ public class NanotechMod {
 
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
 
+    // ナノスアイテム
     public static final DeferredItem<NanosItem> NANOS = ITEMS.register("nanos",
             () -> new NanosItem());
 
-    public static final DeferredItem<NanosArmor> NANOS_ARMOR = ITEMS.register("nanos_armor",
-            () -> new NanosArmor(ArmorMaterials.LEATHER, ArmorItem.Type.CHESTPLATE,
+    // ナノスアーマー - 4部位全て
+    public static final DeferredItem<NanosArmor> NANOS_HELMET = ITEMS.register("nanos_helmet",
+            () -> new NanosArmor(NanosArmorMaterial.NANOS_ARMOR_MATERIAL, ArmorItem.Type.HELMET,
                     new Item.Properties()));
 
-    // ↓これがコンストラクタ（クラス名と同じ名前）
+    public static final DeferredItem<NanosArmor> NANOS_CHESTPLATE = ITEMS.register("nanos_chestplate",
+            () -> new NanosArmor(NanosArmorMaterial.NANOS_ARMOR_MATERIAL, ArmorItem.Type.CHESTPLATE,
+                    new Item.Properties()));
+
+    public static final DeferredItem<NanosArmor> NANOS_LEGGINGS = ITEMS.register("nanos_leggings",
+            () -> new NanosArmor(NanosArmorMaterial.NANOS_ARMOR_MATERIAL, ArmorItem.Type.LEGGINGS,
+                    new Item.Properties()));
+
+    public static final DeferredItem<NanosArmor> NANOS_BOOTS = ITEMS.register("nanos_boots",
+            () -> new NanosArmor(NanosArmorMaterial.NANOS_ARMOR_MATERIAL, ArmorItem.Type.BOOTS,
+                    new Item.Properties()));
+
     public NanotechMod(IEventBus modEventBus, ModContainer modContainer) {
         ITEMS.register(modEventBus);
+        NanosArmorMaterial.ARMOR_MATERIALS.register(modEventBus);
     }
 }
